@@ -41,9 +41,11 @@ In KD scenarios, `CRNN` is used as the teacher and `TinyCNN` as the student.
 |---|---:|---:|---:|
 | CRNN baseline | 73,411 | 🧠 **82.82%** | 86.12% |
 | TinyCNN baseline | 23,491 | 🪶 **76.87%** | 80.57% |
-| Best TinyCNN w/ KD | 23,491 | 78.87% | 82.23% |
+| Best TinyCNN w/ KD | 23,491 | 78.39% | 82.13% |
 | Best TinyCNN w/ CBAM | 23,801 | 79.77% | 82.74% |
 | Best TinyCNN w/ KD+CBAM | 23,801 | 🚀 **81.71%** | 84.95% |
+
+Each row is the best run of its group by validation macro-F1.
 
 Interpretation:
 - Best compact result is KD+CBAM at **81.71%** test macro-F1.
@@ -138,14 +140,14 @@ python3 -m src.training.train_kd \
   --student_model tinycnn \
   --teacher_model crnn \
   --teacher_checkpoint results/runs/p1_crnn_seed42/checkpoints/best_model.pth \
-  --temperature 5.0 \
+  --temperature 3.0 \
   --alpha 0.6 \
   --epochs 50 \
   --batch_size 64 \
   --lr 1e-3 \
   --early_stop_patience 5 \
   --class_weights 1.0,1.5,5.5 \
-  --run_name p2_kd_tinycnn_a0p6_t5_seed42
+  --run_name p2_kd_tinycnn_a0p6_t3_seed42
 ```
 
 ## Automated End-to-End Manifest
@@ -266,7 +268,7 @@ dreamcatcher-earable-wearer-aware-benchmark/
 
 - `CRNN baseline -> p1_crnn_seed42`
 - `TinyCNN baseline -> p1_tinycnn_seed42`
-- `Best TinyCNN w/ KD -> p2_kd_tinycnn_a0p6_t5_seed42`
+- `Best TinyCNN w/ KD -> p2_kd_tinycnn_a0p6_t3_seed42`
 - `Best TinyCNN w/ CBAM -> p1_tinycnn_cbam_rr8_sk3_seed42`
 - `Best TinyCNN w/ KD+CBAM -> p2_kd_tinycnn_cbam_rr8_sk3_a0p9_t3_seed42`
 
