@@ -83,6 +83,8 @@ python3 -m pip install -r requirements.txt
 python3 -m pip install -e .
 ```
 
+`datasets` is pinned to 2.14 because DreamCatcher loads through a loading script, and `datasets` 4.x no longer supports loading scripts.
+
 ### 2. Authenticate for Gated Dataset Access
 
 ```bash
